@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title id="page-title">Wsparcie – Mój Przeszczep</title>
+  <meta name="description" content="Strona wsparcia dla aplikacji Mój Przeszczep / My Transplant: kontakt, pomoc i polityka prywatności." />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#111827;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --accent:#38bdf8;
+      --ring: rgba(56,189,248,.35);
+    }
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap{max-width:900px;margin:0 auto;padding:48px 20px 80px}
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(148,163,184,.15);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    header{margin-bottom:18px}
+    h1{font-size: clamp(20px, 3.6vw, 30px);margin:0}
+    p{color:var(--muted);line-height:1.65}
+    .grid{display:grid;gap:18px;grid-template-columns: 1fr;}
+    @media (min-width: 720px){.grid{grid-template-columns:1fr 1fr;}}
+    .pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#0b1220;background:#cffafe;padding:6px 10px;border-radius:999px;font-weight:600}
+    .section{margin-top:20px;display:none}
+    .section.active{display:block}
+    .box{border:1px solid rgba(148,163,184,.2);border-radius:18px;padding:18px}
+    .link{color:var(--accent);text-decoration:none}
+    .lang-tabs{display:flex;gap:10px;margin:8px 0 18px}
+    .lang-tabs button{font-weight:600;padding:8px 12px;border-radius:12px;background:none;color:var(--text);border:1px solid rgba(148,163,184,.25);cursor:pointer}
+    .lang-tabs button.active{background:#0b1220;border-color:rgba(148,163,184,.4)}
+    footer{margin-top:28px;font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <h1 id="header-title">Wsparcie – <strong>Mój Przeszczep</strong></h1>
+        <div class="pill">Support</div>
+      </header>
+
+      <div class="lang-tabs">
+        <button data-lang="pl" class="active">Polski</button>
+        <button data-lang="en">English</button>
+      </div>
+
+      <section id="pl" class="section active">
+        <div class="grid">
+          <div class="box">
+            <h3>Aplikacja</h3>
+            <p><strong>Mój Przeszczep</strong> to dziennik samopoczucia dla osób po przeszczepie szpiku.</p>
+          </div>
+          <div class="box">
+            <h3>Kontakt</h3>
+            <p>✉️ <a class="link" href="mailto:barqlast@gmail.com">barqlast@gmail.com</a></p>
+          </div>
+          <div class="box">
+            <h3>Polityka prywatności</h3>
+            <p><a class="link" href="https://bareq.github.io/Chansey-policy/privacy-policy.html" target="_blank">Otwórz politykę prywatności</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="en" class="section">
+        <div class="grid">
+          <div class="box">
+            <h3>App</h3>
+            <p><strong>My Transplant</strong> is a wellbeing journal for people after a bone marrow transplant.</p>
+          </div>
+          <div class="box">
+            <h3>Support</h3>
+            <p>✉️ <a class="link" href="mailto:barqlast@gmail.com">barqlast@gmail.com</a></p>
+          </div>
+          <div class="box">
+            <h3>Privacy Policy</h3>
+            <p><a class="link" href="https://bareq.github.io/Chansey-policy/privacy-policy.html" target="_blank">Open Privacy Policy</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Mój Przeszczep / My Transplant
+      </footer>
+    </div>
+  </div>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const buttons=document.querySelectorAll('.lang-tabs button');
+    const sections=document.querySelectorAll('.section');
+    const pageTitle=document.getElementById('page-title');
+    const headerTitle=document.getElementById('header-title');
+
+    buttons.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        buttons.forEach(b=>b.classList.remove('active'));
+        sections.forEach(s=>s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.lang).classList.add('active');
+        if(btn.dataset.lang==='pl'){
+          pageTitle.textContent='Wsparcie – Mój Przeszczep';
+          headerTitle.innerHTML='Wsparcie – <strong>Mój Przeszczep</strong>';
+        } else {
+          pageTitle.textContent='Support – My Transplant';
+          headerTitle.innerHTML='Support – <strong>My Transplant</strong>';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
